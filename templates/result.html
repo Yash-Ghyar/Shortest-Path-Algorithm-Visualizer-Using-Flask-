@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pathfinding Result</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .card {
+      border-radius: 15px;
+    }
+    .btn {
+      border-radius: 10px;
+    }
+    img {
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container mt-5">
+    <div class="card shadow-lg p-4">
+      {% if error %}
+        <!-- Error Block -->
+        <h3 class="text-danger text-center mb-3">Error!</h3>
+        <p class="text-center">{{ error }}</p>
+        <div class="text-center mt-4">
+          <a href="/" class="btn btn-secondary px-4">Try Again</a>
+        </div>
+
+      {% else %}
+        <!-- Result Block -->
+        <h3 class="text-center text-success mb-4">{{ algorithm }} Algorithm Result</h3>
+
+        <table class="table table-bordered text-center">
+          <tr>
+            <th>Start Node</th>
+            <td>{{ start }}</td>
+          </tr>
+          <tr>
+            <th>End Node</th>
+            <td>{{ end }}</td>
+          </tr>
+          <tr>
+            <th>Path Found</th>
+            <td>{{ path }}</td>
+          </tr>
+          <tr>
+            <th>Total Cost</th>
+            <td>{{ cost }}</td>
+          </tr>
+          <tr>
+            <th>Execution Time</th>
+            <td>{{ time }} ms</td>
+          </tr>
+        </table>
+
+        {% if graph_image %}
+        <div class="text-center mt-4">
+          <h5>Graph Visualization</h5>
+          <img src="{{ url_for('static', filename='graph.png') }}" alt="Graph Visualization" class="img-fluid shadow">
+        </div>
+        {% endif %}
+
+        <div class="text-center mt-4">
+          <a href="/" class="btn btn-primary px-5">Try Another</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
